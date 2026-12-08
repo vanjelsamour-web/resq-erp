@@ -8,8 +8,9 @@ RUN npm install
 COPY prisma ./prisma
 RUN npx prisma generate
 
-COPY tsconfig.json vite.config.* index.html ./
+COPY tsconfig.json index.html ./
 COPY src ./src
+COPY public ./public
 COPY server.mjs ./server.mjs
 COPY server-preload.mjs server-enhancements.mjs permissions-enhancements.mjs invoice-create-enhancements.mjs patient-import-enhancements.mjs employee-enhancements.mjs ocr-enhancements.mjs pdf-enhancements.mjs auth-enhancements.mjs procurement-enhancements.mjs ./
 
