@@ -14,9 +14,11 @@ function moveApiRoutesFirst(app) {
   if (!router?.stack) return;
   const api = router.stack.filter(layer => layer.route?.path?.startsWith('/api/'));
   if (!api.length) return;
-  router.stack = router.stack.filter(layer => !api.includes(layer));
+  // The permission gate must run BEFORE every API route, otherwise it is never reached.
+  const gate = router.stack.filter(layer => layer.handle === app.__resqGate);
+  router.stack = router.stack.filter(layer => !api.includes(layer) && !gate.includes(layer));
   const jsonIndex = router.stack.findIndex(layer => layer.name === 'jsonParser');
-  router.stack.splice(jsonIndex >= 0 ? jsonIndex + 1 : 0, 0, ...api);
+  router.stack.splice(jsonIndex >= 0 ? jsonIndex + 1 : 0, 0, ...gate, ...api);
 }
 
 const originalListen = express.application.listen;
